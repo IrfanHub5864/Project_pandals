@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Road Blocks</title>
+
+    <!-- ✅ External CSS -->
+    <link rel="stylesheet" href="{% static 'blocks/style.css' %}">
+
+    <!-- 🌍 Leaflet CSS and JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+    <!-- 🧭 NAVBAR -->
+    <nav class="navbar">
+        <h1>🪔 Festival Road Block Tracker</h1>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/map">Map</a>
+            <a href="/admin">Admin</a>
+            <a href="/add/">+ Report Block</a>
+            <a href="/feedback/" class="feedback-btn">💬 Feedback</a>
+        </div>
+    </nav>
+
+    <!-- 🌆 HERO SECTION -->
+    <section class="hero">
+        <h2>Welcome to the Festival Road Block Tracker</h2>
+        <p>Stay informed about road closures and diversions during major festivals like Ganesh Chaturthi, Durga Puja, and more.</p>
+        <a href="/map" class="btn-primary">🗺️ View Live Map</a>
+    </section>
+
+    <!-- 📋 TABLE SECTION -->
+    <section class="table-section">
+        <h2>All Reported Road Blocks</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Location</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Vehicle Allowed</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for block in roadblocks %}
+                <tr>
+                    <td>{{ block.location_name }}</td>
+                    <td>{{ block.start_date }}</td>
+                    <td>{{ block.end_date }}</td>
+                    <td>{{ block.vehicle_type }}</td>
+                    <td>
+                        {% if block.is_active %}
+                            <span class="status red">Active</span>
+                        {% else %}
+                            <span class="status green">Cleared</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">No road blocks reported yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 🗝️ LEGEND -->
+    <section class="legend">
+        <h3>Legend</h3>
+        <div class="legend-items">
+            <span class="status red">All Vehicles Blocked</span>
+            <span class="status yellow">Only 2-Wheelers Allowed</span>
+            <span class="status green">Open for Pedestrians</span>
+        </div>
+    </section>
+
+    <!-- 🦶 FOOTER -->
+    <footer>
+        <p>© 2025 Festival Tracker | Built by <strong>Shaik Mohammad Irfan</strong> 🌸</p>
+        <p>Powered by Django • Leaflet.js • OpenStreetMap</p>
+    </footer>
+</body>
+</html>

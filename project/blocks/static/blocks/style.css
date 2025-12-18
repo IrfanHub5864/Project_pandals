@@ -1,0 +1,197 @@
+/* 🌸 General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #fdf6f0;
+    color: #333;
+    line-height: 1.6;
+}
+.feedback-btn {
+    background: green;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.feedback-btn:hover {
+    background: darkgreen;
+}
+
+
+/* 🧭 Navbar */
+.navbar {
+    background: linear-gradient(90deg, #d35400, #e67e22);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 4px solid #a84300;
+    flex-wrap: wrap;
+}
+
+.navbar h1 {
+    font-size: 22px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links .active {
+    text-decoration: underline;
+    color: #fffbe6;
+}
+
+/* 🌆 Hero Section */
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(to right, #fff5e1, #ffe4b5);
+    border-bottom: 2px solid #f39c12;
+}
+
+.hero h2 {
+    color: #d35400;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background: #d35400;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #e67e22;
+}
+
+/* 📋 Table */
+.table-section {
+    width: 90%;
+    margin: 40px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+.table-section h2 {
+    text-align: center;
+    color: #c0392b;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+th {
+    background: #f8d7b0;
+    color: #333;
+}
+
+tr:nth-child(even) {
+    background-color: #fdf1e3;
+}
+
+/* 🚦 Status Tags */
+.status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.status.red {
+    background: #e74c3c;
+}
+
+.status.yellow {
+    background: #f1c40f;
+    color: #333;
+}
+
+.status.green {
+    background: #2ecc71;
+}
+
+/* 🗝️ Legend */
+.legend {
+    text-align: center;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff5e1;
+    border-radius: 10px;
+    width: 90%;
+}
+
+.legend h3 {
+    color: #d35400;
+    margin-bottom: 10px;
+}
+
+.legend-items span {
+    display: inline-block;
+    margin: 5px 10px;
+}
+
+/* 🦶 Footer */
+footer {
+    background: #d35400;
+    color: white;
+    text-align: center;
+    padding: 15px 10px;
+    margin-top: 30px;
+    font-size: 14px;
+    border-top: 4px solid #a84300;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    table, th, td {
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+}

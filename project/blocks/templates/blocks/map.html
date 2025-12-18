@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Road Map</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'blocks/style.css' %}">
+
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <!-- 🧭 NAVBAR -->
+    <div class="navbar">
+        <h1>🪔 Festival Road Block Tracker</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/map" class="active">Map</a>
+            <a href="/add/">+ Report Block</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </div>
+
+    <!-- 🗺️ MAP DISPLAY -->
+    <section class="map-section" style="padding: 20px;">
+        <h2 style="text-align:center; color:#c0392b;">Festival Road Block Map</h2>
+        <div id="map" style="height: 450px; width: 90%; margin: 20px auto; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.2);"></div>
+    </section>
+
+    <script>
+        // Initialize map (default Hyderabad)
+        var map = L.map('map').setView([17.3850, 78.4867], 12);
+
+        // Tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Add markers dynamically from Django context
+        {% for block in roadblocks %}
+            var color = "red";
+            {% if "2" in block.vehicle_type %}
+                color = "yellow";
+            {% elif "Pedestrian" in block.vehicle_type %}
+                color = "green";
+            {% endif %}
+
+            var icon = L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background:' + color + ';width:15px;height:15px;border-radius:50%;border:2px solid white;"></div>'
+            });
+
+            L.marker([{{ block.latitude }}, {{ block.longitude }}], {icon: icon})
+                .addTo(map)
+                .bindPopup(`
+                    <b>{{ block.location_name }}</b><br>
+                    🚧 <b>Start:</b> {{ block.start_date }}<br>
+                    🏁 <b>End:</b> {{ block.end_date }}<br>
+                    🚗 <b>Allowed:</b> {{ block.vehicle_type }}
+                `);
+        {% endfor %}
+    </script>
+
+    <!-- 📋 LEGEND -->
+    <div class="legend">
+        <h3>Legend</h3>
+        <div class="legend-items">
+            <span class="status red">All Vehicles Blocked</span>
+            <span class="status yellow">Only 2-Wheelers Allowed</span>
+            <span class="status green">Open for Pedestrians</span>
+        </div>
+    </div>
+
+    <!-- 🦶 FOOTER -->
+    <footer>
+        © 2025 Festival Tracker | Built by Shaik Mohammad Irfan 🌸
+    </footer>
+
+</body>
+</html>

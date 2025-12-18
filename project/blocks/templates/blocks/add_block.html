@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Road Block</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'blocks/style.css' %}">
+</head>
+
+<body>
+
+    <!-- 🧭 NAVBAR -->
+    <div class="navbar">
+        <h1>🪔 Festival Road Block Tracker</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/map">Map</a>
+            <a href="/add/" class="active">+ Report Block</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </div>
+
+    <!-- 🧾 FORM SECTION -->
+    <section class="form-section" style="width:90%;max-width:600px;margin:40px auto;background:white;padding:25px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.15);">
+        <h2 style="text-align:center;color:#c0392b;">📝 Report a Road Block</h2>
+
+        {% if avg_duration %}
+            <p style="text-align:center;color:green;margin-bottom:15px;">
+                💡 Average blockage duration: {{ avg_duration.days }} days
+                <br>(auto-used if you skip End Date)
+            </p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary" style="width:100%;">Submit Report</button>
+        </form>
+
+        <div style="text-align:center;margin-top:20px;">
+            <a href="/" style="color:#d35400;text-decoration:none;font-weight:bold;">← Back to Home</a>
+        </div>
+    </section>
+
+    <!-- 🦶 FOOTER -->
+    <footer>
+        © 2025 Festival Tracker | Built by Shaik Mohammad Irfan 🌸
+    </footer>
+
+</body>
+</html>
